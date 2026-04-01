@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Investment Simulator Pro</title>
+
+<link rel="stylesheet" href="./style.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="./style.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <nav class="navbar navbar-dark px-4">
+  <span class="navbar-brand mb-0 h1">📊 Investment Simulator Pro</span>
+</nav>
+
+<div class="taskbar px-4 py-2">
+  <button onclick="scrollToSection('calculators')">Calculators</button>
+  <button onclick="scrollToSection('decision')">Decision Engine</button>
+  <button onclick="resetAll()">Reset</button>
+</div>
+
+<section class="container py-4" id="calculators">
+
+<div class="hero">
+  <h1>Simulate Your Financial Future</h1>
+  <p>Understand compound growth, DCA, and goal-based investing</p>
+</div>
+
+<div class="row g-4">
+
+<div class="col-md-6">
+  <div class="card p-4">
+    <h5>Compound Growth</h5>
+    <input id="principal" class="form-control my-2" placeholder="Initial Investment">
+    <input id="rate" class="form-control my-2" placeholder="Annual Return (%)">
+    <input id="years" class="form-control my-2" placeholder="Years">
+    <button class="btn btn-custom w-100 mt-2" onclick="calculateGrowth()">Calculate</button>
+    <div id="growthResult" class="result"></div>
+    <canvas id="growthChart" class="mt-3"></canvas>
+  </div>
+</div>
+
+<div class="col-md-6">
+  <div class="card p-4">
+    <h5>Dollar Cost Averaging</h5>
+    <input id="monthly" class="form-control my-2" placeholder="Monthly Investment">
+    <input id="rate2" class="form-control my-2" placeholder="Annual Return (%)">
+    <input id="years2" class="form-control my-2" placeholder="Years">
+    <button class="btn btn-custom w-100 mt-2" onclick="calculateDCA()">Calculate</button>
+    <div id="dcaResult" class="result"></div>
+    <canvas id="dcaChart" class="mt-3"></canvas>
+  </div>
+</div>
+
+</div>
+</section>
+
+<section class="container py-4" id="decision">
+  <h2 class="mb-3">🧠 Financial Decision Engine</h2>
+  <div class="row g-4">
+
+    <div class="col-md-6">
+      <div class="card p-4">
+        <h5>Invest vs Save</h5>
+        <input id="initial" class="form-control my-2" placeholder="Initial Amount">
+        <input id="investRate" class="form-control my-2" placeholder="Invest Return (%)">
+        <input id="saveRate" class="form-control my-2" placeholder="Savings Rate (%)">
+        <input id="yearsCompare" class="form-control my-2" placeholder="Years">
+        <button class="btn btn-custom w-100 mt-2" onclick="compareInvestSave()">Compare</button>
+        <div id="compareResult" class="result"></div>
+        <canvas id="compareChart" class="mt-3"></canvas>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card p-4">
+        <h5>Real vs Nominal Returns</h5>
+        <input id="nominal" class="form-control my-2" placeholder="Return (%)">
+        <input id="inflation" class="form-control my-2" placeholder="Inflation (%)">
+        <button class="btn btn-custom w-100 mt-2" onclick="realReturn()">Calculate</button>
+        <div id="realResult" class="result"></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script src="./script.js"></script>
+</body>
